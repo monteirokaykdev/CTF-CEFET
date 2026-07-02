@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Palestras - SEPEX</title>
+
+<link rel="stylesheet" href="/index.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>SEPEX 2026</h1>
+
+<p>Semana de Ensino, Pesquisa e Extensão - CEFET-RJ</p>
+
+</header>
+
+<nav>
+
+<a href="/index.html">Início</a>
+<a href="/oficinas.html">Oficinas</a>
+<a href="/palestras.html">Palestras</a>
+<a href="/contato.html">Contato</a>
+
+</nav>
+
+<main>
+
+<h2>Palestras Disponíveis</h2>
+
+<p>
+Confira as palestras oferecidas durante a SEPEX.
+</p>
+
+<section class="cards" id="lista-palestras">
+
+<p>Carregando palestras...</p>
+
+</section>
+
+</main>
+
+<footer>
+
+CEFET-RJ - Portal Acadêmico SEPEX
+
+</footer>
+
+<script>
+
+async function carregarPalestras(){
+
+const resposta = await fetch("/api/palestras");
+
+const palestras = await resposta.json();
+
+const lista = document.getElementById("lista-palestras");
+
+lista.innerHTML = "";
+
+palestras.forEach((palestra)=>{
+
+const card = document.createElement("div");
+
+card.className = "card";
+
+card.innerHTML = `
+<h3>${palestra.nome}</h3>
+
+<p>${palestra.descricao}</p>
+
+<p><strong>Palestrante:</strong> ${palestra.nome_palestrante}</p>
+
+<p><strong>Vagas:</strong> ${palestra.vagas}</p>
+
+<a href="/palestra?id=${palestra.id}">
+Ver detalhes →
+</a>
+`;
+
+lista.appendChild(card);
+
+});
+
+}
+
+carregarPalestras();
+
+</script>
+
+</body>
+</html>

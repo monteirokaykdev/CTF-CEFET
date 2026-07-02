@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Oficinas - SEPEX</title>
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+
+<header>
+  <h1>SEPEX 2026</h1>
+  <p>Semana de Ensino, Pesquisa e Extensão - CEFET-RJ</p>
+</header>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="oficinas.html">Oficinas</a>
+  <a href="palestras.html">Palestras</a>
+  <a href="contato.html">Contato</a>
+</nav>
+
+
+<main>
+  <h2>Oficinas Disponíveis</h2>
+
+  <p>
+    As oficinas da SEPEX oferecem atividades práticas voltadas ao aprendizado,
+    à experimentação e ao desenvolvimento de habilidades em diferentes áreas do
+    conhecimento.
+  </p>
+
+  <section class="cards" id="lista-oficinas">
+    <p>Carregando oficinas...</p>
+  </section>
+</main>
+
+<footer>
+  CEFET-RJ - Portal Acadêmico SEPEX
+</footer>
+
+<script>
+async function carregarOficinas() {
+  const resposta = await fetch("/api/oficinas");
+  const oficinas = await resposta.json();
+
+  const lista = document.getElementById("lista-oficinas");
+  lista.innerHTML = "";
+
+  oficinas.forEach((oficina) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+  card.innerHTML = `
+      <h3>${oficina.nome}</h3>
+
+      <p>${oficina.descricao}</p>
+
+      <p><strong>Professor:</strong> ${oficina.nome_professor}</p>
+
+      <p><strong>Vagas:</strong> ${oficina.vagas}</p>
+
+      <a href="/oficina?id=${oficina.id}">
+          Ver detalhes →
+      </a>
+  `;
+
+    lista.appendChild(card);
+  });
+}
+
+carregarOficinas();
+</script>
+
+</body>
+</html>
