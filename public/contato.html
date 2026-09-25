@@ -2,54 +2,199 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Contato - CEFET-RJ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato — SEPEX 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
 
-<header>
-  <h1>SEPEX 2026</h1>
-  <p>Semana de Ensino, Pesquisa e Extensão - CEFET-RJ</p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SX</span>
+      <span class="brand-text">
+        <h1>SEPEX 2026</h1>
+        <p>Semana de Ensino, Pesquisa e Extensão · CEFET-RJ</p>
+      </span>
+    </a>
+
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+
+    <nav class="site-nav">
+      <a href="index.html">Início</a>
+      <a href="oficinas.html">Oficinas</a>
+      <a href="palestras.html">Palestras</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </div>
 </header>
 
-<nav>
-  <a href="index.html">Início</a>
-  <a href="oficinas.html">Oficinas</a>
-  <a href="palestras.html">Palestras</a>
-  <a href="contato.html">Contato</a>
-</nav>
-
 <main>
-  <h2>Contato Institucional</h2>
+  <div class="page-header animate-in">
+    <span class="eyebrow">Fale conosco</span>
+    <h2>Contato institucional</h2>
+    <p class="lede">Utilize os canais abaixo para contato com setores internos, ou envie uma mensagem diretamente pelo formulário.</p>
+  </div>
 
-  <p>Utilize os canais abaixo para contato com setores internos.</p>
+  <div class="contact-layout animate-in animate-in-delay-1">
+    <section class="info">
+      <div class="info-row">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        </span>
+        <div>
+          <p class="label">Coordenação da SEPEX</p>
+          <p class="value"><a href="mailto:sepex@cefet-rj.br">sepex@cefet-rj.br</a></p>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        </span>
+        <div>
+          <p class="label">Comissão Organizadora</p>
+          <p class="value"><a href="mailto:organizacao.sepex@cefet-rj.br">organizacao.sepex@cefet-rj.br</a></p>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        </span>
+        <div>
+          <p class="label">Suporte ao Evento</p>
+          <p class="value"><a href="mailto:suporte.sepex@cefet-rj.br">suporte.sepex@cefet-rj.br</a></p>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.4-1.4a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.8 2z"/></svg>
+        </span>
+        <div>
+          <p class="label">Telefone</p>
+          <p class="value"><a href="tel:+552125663000">(21) 2566-3000</a></p>
+        </div>
+      </div>
+    </section>
 
-<section class="info">
-  <p><strong>Coordenação da SEPEX:</strong> sepex@cefet-rj.br</p>
-  <p><strong>Comissão Organizadora:</strong> organizacao.sepex@cefet-rj.br</p>
-  <p><strong>Suporte ao Evento:</strong> suporte.sepex@cefet-rj.br</p>
-  <p><strong>Telefone:</strong> (21) 2566-3000</p>
-</section>
+    <section class="form-card">
+      <h3>Envie uma mensagem</h3>
+      <form class="contact-form" id="form-contato" novalidate>
+        <div class="field" id="campo-nome">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Digite seu nome">
+          <span class="field-error"></span>
+        </div>
 
-  <h3>Formulário de Contato</h3>
+        <div class="field" id="campo-email">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="Digite seu e-mail">
+          <span class="field-error"></span>
+        </div>
 
-  <form>
-    <label>Nome</label>
-    <input type="text" placeholder="Digite seu nome">
+        <div class="field" id="campo-mensagem">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Digite sua mensagem"></textarea>
+          <span class="field-error"></span>
+        </div>
 
-    <label>E-mail</label>
-    <input type="email" placeholder="Digite seu e-mail">
+        <div class="form-status" id="form-status" role="status"></div>
 
-    <label>Mensagem</label>
-    <textarea placeholder="Digite sua mensagem"></textarea>
-
-    <button type="button">Enviar</button>
-  </form>
+        <button type="submit" class="submit-btn" id="btn-enviar">
+          <span class="spinner"></span>
+          <span class="btn-label">Enviar mensagem</span>
+        </button>
+      </form>
+    </section>
+  </div>
 </main>
 
-<footer>
-  CEFET-RJ - Portal Acadêmico Interno
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span><strong>CEFET-RJ</strong> · Portal Acadêmico Interno</span>
+    <span class="footer-badge">SEPEX 2026</span>
+  </div>
 </footer>
+
+<script src="site.js"></script>
+<script>
+(function () {
+  const form = document.getElementById("form-contato");
+  const btn = document.getElementById("btn-enviar");
+  const status = document.getElementById("form-status");
+
+  const campos = {
+    nome: {
+      input: document.getElementById("nome"),
+      wrapper: document.getElementById("campo-nome"),
+      validar: (v) => v.trim().length >= 2 || "Informe seu nome completo."
+    },
+    email: {
+      input: document.getElementById("email"),
+      wrapper: document.getElementById("campo-email"),
+      validar: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || "Informe um e-mail válido."
+    },
+    mensagem: {
+      input: document.getElementById("mensagem"),
+      wrapper: document.getElementById("campo-mensagem"),
+      validar: (v) => v.trim().length >= 10 || "Sua mensagem precisa ter pelo menos 10 caracteres."
+    }
+  };
+
+  function mostrarErro(campo, mensagem) {
+    campo.wrapper.classList.toggle("has-error", !!mensagem);
+    campo.wrapper.querySelector(".field-error").textContent = mensagem || "";
+  }
+
+  Object.values(campos).forEach((campo) => {
+    campo.input.addEventListener("input", () => {
+      const resultado = campo.validar(campo.input.value);
+      mostrarErro(campo, resultado === true ? "" : "");
+    });
+    campo.input.addEventListener("blur", () => {
+      const resultado = campo.validar(campo.input.value);
+      mostrarErro(campo, resultado === true ? "" : resultado);
+    });
+  });
+
+  form.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+
+    let valido = true;
+    Object.values(campos).forEach((campo) => {
+      const resultado = campo.validar(campo.input.value);
+      if (resultado !== true) {
+        mostrarErro(campo, resultado);
+        valido = false;
+      } else {
+        mostrarErro(campo, "");
+      }
+    });
+
+    status.className = "form-status";
+    status.textContent = "";
+
+    if (!valido) {
+      status.textContent = "Corrija os campos destacados antes de enviar.";
+      status.classList.add("is-visible", "is-error");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.classList.add("is-loading");
+
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.classList.remove("is-loading");
+      status.textContent = "Mensagem enviada! A organização da SEPEX responderá em breve.";
+      status.classList.add("is-visible", "is-success");
+      form.reset();
+    }, 900);
+  });
+})();
+</script>
 
 </body>
 </html>

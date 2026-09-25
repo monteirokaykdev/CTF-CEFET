@@ -2,70 +2,124 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Oficinas - SEPEX</title>
-  <link rel="stylesheet" href="/index.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficinas — SEPEX 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
 
-<header>
-  <h1>SEPEX 2026</h1>
-  <p>Semana de Ensino, Pesquisa e Extensão - CEFET-RJ</p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SX</span>
+      <span class="brand-text">
+        <h1>SEPEX 2026</h1>
+        <p>Semana de Ensino, Pesquisa e Extensão · CEFET-RJ</p>
+      </span>
+    </a>
+
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+
+    <nav class="site-nav">
+      <a href="index.html">Início</a>
+      <a href="oficinas.html">Oficinas</a>
+      <a href="palestras.html">Palestras</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </div>
 </header>
 
-<nav>
-  <a href="index.html">Início</a>
-  <a href="oficinas.html">Oficinas</a>
-  <a href="palestras.html">Palestras</a>
-  <a href="contato.html">Contato</a>
-</nav>
-
-
 <main>
-  <h2>Oficinas Disponíveis</h2>
+  <div class="page-header animate-in">
+    <span class="eyebrow">Atividades práticas</span>
+    <h2>Oficinas disponíveis</h2>
+    <p class="lede">
+      Atividades práticas voltadas ao aprendizado, à experimentação e ao
+      desenvolvimento de habilidades em diferentes áreas do conhecimento.
+    </p>
+  </div>
 
-  <p>
-    As oficinas da SEPEX oferecem atividades práticas voltadas ao aprendizado,
-    à experimentação e ao desenvolvimento de habilidades em diferentes áreas do
-    conhecimento.
-  </p>
-
-  <section class="cards" id="lista-oficinas">
-    <p>Carregando oficinas...</p>
+  <section class="cards animate-in animate-in-delay-1" id="lista-oficinas" aria-live="polite">
+    <div class="card is-skeleton">
+      <div class="skeleton-line w-60" style="height:16px;"></div>
+      <div class="skeleton-line w-100"></div>
+      <div class="skeleton-line w-80"></div>
+      <div class="skeleton-line w-40"></div>
+    </div>
+    <div class="card is-skeleton">
+      <div class="skeleton-line w-60" style="height:16px;"></div>
+      <div class="skeleton-line w-100"></div>
+      <div class="skeleton-line w-80"></div>
+      <div class="skeleton-line w-40"></div>
+    </div>
+    <div class="card is-skeleton">
+      <div class="skeleton-line w-60" style="height:16px;"></div>
+      <div class="skeleton-line w-100"></div>
+      <div class="skeleton-line w-80"></div>
+      <div class="skeleton-line w-40"></div>
+    </div>
   </section>
 </main>
 
-<footer>
-  CEFET-RJ - Portal Acadêmico SEPEX
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span><strong>CEFET-RJ</strong> · Portal Acadêmico SEPEX</span>
+    <span class="footer-badge">SEPEX 2026</span>
+  </div>
 </footer>
 
+<script src="site.js"></script>
 <script>
 async function carregarOficinas() {
-  const resposta = await fetch("/api/oficinas");
-  const oficinas = await resposta.json();
-
   const lista = document.getElementById("lista-oficinas");
-  lista.innerHTML = "";
 
-  oficinas.forEach((oficina) => {
-    const card = document.createElement("div");
-    card.className = "card";
+  try {
+    const resposta = await fetch("/api/oficinas");
+    if (!resposta.ok) throw new Error("Falha na resposta da API");
+    const oficinas = await resposta.json();
 
-  card.innerHTML = `
-      <h3>${oficina.nome}</h3>
+    lista.innerHTML = "";
 
-      <p>${oficina.descricao}</p>
+    if (!oficinas.length) {
+      lista.innerHTML = `
+        <div class="state-message">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Nenhuma oficina publicada no momento. Volte em breve.
+        </div>
+      `;
+      return;
+    }
 
-      <p><strong>Professor:</strong> ${oficina.nome_professor}</p>
-
-      <p><strong>Vagas:</strong> ${oficina.vagas}</p>
-
-      <a href="/oficina?id=${oficina.id}">
-          Ver detalhes →
-      </a>
-  `;
-
-    lista.appendChild(card);
-  });
+    oficinas.forEach((oficina, i) => {
+      const card = document.createElement("div");
+      card.className = "card animate-in";
+      card.style.animationDelay = (i * 0.06) + "s";
+      card.innerHTML = `
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>${oficina.nome}</h3>
+        <p>${oficina.descricao}</p>
+        <div class="card-meta">
+          <span><strong>Professor:</strong> ${oficina.nome_professor}</span>
+        </div>
+        <span class="badge">${oficina.vagas} vagas</span>
+        <a class="card-link" href="/oficina?id=${oficina.id}">Ver detalhes →</a>
+      `;
+      lista.appendChild(card);
+    });
+  } catch (erro) {
+    lista.innerHTML = `
+      <div class="state-message is-error">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        Não foi possível carregar as oficinas agora.
+        <div><button type="button" onclick="carregarOficinas()">Tentar novamente</button></div>
+      </div>
+    `;
+  }
 }
 
 carregarOficinas();

@@ -1,4 +1,0 @@
-Finalizar integração com MySQL.
-Remover credenciais temporárias.
-Trocar senha do usuário developer.
-Limpar backups antigos.

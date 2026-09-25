@@ -1,98 +1,354 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>CEFET-RJ - Portal Interno</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEPEX 2026 — CEFET-RJ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="index.css">
 </head>
+
 <body>
 
-<header>
-  <h1>SEPEX 2026</h1>
-  <p>Semana de Ensino, Pesquisa e Extensão - CEFET-RJ</p>
-</header>
+<header class="site-header">
+  <div class="header-inner">
 
-<nav>
-  <a href="index.html">Início</a>
-  <a href="oficinas.html">Oficinas</a>
-  <a href="palestras.html">Palestras</a>
-  <a href="contato.html">Contato</a>
-</nav>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SX</span>
+
+      <span class="brand-text">
+        <h1>SEPEX 2026</h1>
+        <p>Semana de Ensino, Pesquisa e Extensão · CEFET-RJ</p>
+      </span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+    >
+      <span></span>
+    </button>
+
+    <nav class="site-nav">
+      <a href="index.html">Início</a>
+      <a href="oficinas.html">Oficinas</a>
+      <a href="palestras.html">Palestras</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+  </div>
+</header>
 
 <main>
 
-  <section class="hero">
-    <h2>Bem-vindo à SEPEX</h2>
+  <!-- HERO -->
+  <section class="hero animate-in">
 
-    <p>
-      A <strong>SEPEX (Semana de Ensino, Pesquisa e Extensão)</strong> é um dos
-      principais eventos acadêmicos do CEFET-RJ, promovendo a integração entre
-      estudantes, professores, pesquisadores e a comunidade por meio da
-      apresentação de projetos, trabalhos científicos, oficinas e atividades de
-      extensão.
-    </p>
+    <div class="hero-copy">
 
-    <p>
-      Durante o evento são divulgadas pesquisas desenvolvidas na instituição,
-      projetos de inovação, iniciativas tecnológicas e ações voltadas ao ensino,
-      proporcionando um ambiente de troca de conhecimento e incentivo à produção
-      científica.
-    </p>
-  </section>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Edição 2026 · CEFET-RJ
+      </div>
 
-  <section>
-    <h3>Sobre o Evento</h3>
+      <h2>
+        Onde ensino, pesquisa e extensão se encontram
+      </h2>
 
-    <p>
-      O portal reúne informações sobre os cursos participantes, projetos
-      cadastrados, cronograma de apresentações e comunicados destinados aos
-      participantes da feira.
-    </p>
-
-    <ul>
-      <li>Apresentação de projetos científicos e tecnológicos.</li>
-      <li>Integração entre ensino, pesquisa e extensão.</li>
-      <li>Participação de alunos, professores e pesquisadores.</li>
-      <li>Divulgação de iniciativas acadêmicas desenvolvidas no CEFET-RJ.</li>
-    </ul>
-  </section>
-
-  <section class="cards">
-
-    <div class="card">
-      <h3>Cursos</h3>
       <p>
-        Consulte os cursos participantes da SEPEX e obtenha informações sobre
-        cada área de atuação.
+        Acompanhe os projetos, oficinas e palestras que estudantes, professores
+        e pesquisadores do CEFET-RJ preparam para esta edição da SEPEX.
       </p>
-      <a href="cursos.html">Acessar</a>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="oficinas.html">
+          Ver oficinas
+        </a>
+
+        <a class="btn btn-ghost" href="palestras.html">
+          Ver palestras
+        </a>
+      </div>
+
     </div>
 
-    <div class="card">
-      <h3>Biblioteca</h3>
-      <p>
-        Consulte materiais de apoio, documentos institucionais e referências
-        utilizadas durante o evento.
-      </p>
-      <a href="biblioteca.html">Acessar</a>
+    <svg
+      class="hero-diagram"
+      viewBox="0 0 320 220"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+
+      <path class="node-line l1" d="M 160 40 L 60 150" />
+      <path class="node-line l2" d="M 160 40 L 260 150" />
+      <path class="node-line l3" d="M 60 150 L 260 150" />
+
+      <g class="node-circle n1">
+        <circle
+          cx="160"
+          cy="40"
+          r="26"
+          fill="#0a9e96"
+        />
+      </g>
+
+      <text
+        class="node-label n1"
+        x="160"
+        y="45"
+        text-anchor="middle"
+      >
+        Ensino
+      </text>
+
+      <g class="node-circle n2">
+        <circle
+          cx="60"
+          cy="150"
+          r="26"
+          fill="#e8a020"
+        />
+      </g>
+
+      <text
+        class="node-label n2"
+        x="60"
+        y="155"
+        text-anchor="middle"
+      >
+        Pesquisa
+      </text>
+
+      <g class="node-circle n3">
+        <circle
+          cx="260"
+          cy="150"
+          r="26"
+          fill="#4f63d9"
+        />
+      </g>
+
+      <text
+        class="node-label n3"
+        x="260"
+        y="155"
+        text-anchor="middle"
+      >
+        Extensão
+      </text>
+
+    </svg>
+
+  </section>
+
+
+  <!-- ESTATÍSTICAS -->
+  <div class="stats-strip animate-in animate-in-delay-1">
+
+    <div class="stat-card">
+
+      <div class="stat-icon teal">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M2 3h20v14H2z"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+
+      <div class="stat-content">
+        <strong>3</strong>
+        <span>Pilares acadêmicos</span>
+      </div>
+
     </div>
 
-    <div class="card">
-      <h3>Contato</h3>
-      <p>
-        Entre em contato com a organização da SEPEX para esclarecimento de
-        dúvidas e informações gerais.
+
+    <div class="stat-card">
+
+      <div class="stat-icon amber">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+          <path d="M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+      </div>
+
+      <div class="stat-content">
+        <strong>100+</strong>
+        <span>Participantes esperados</span>
+      </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+      <div class="stat-icon indigo">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <rect
+            x="3"
+            y="4"
+            width="18"
+            height="18"
+            rx="2"
+          />
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+      </div>
+
+      <div class="stat-content">
+        <strong>2026</strong>
+        <span>Edição do evento</span>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- SOBRE O EVENTO -->
+  <section class="about-block animate-in animate-in-delay-2">
+
+    <div class="about-panel">
+
+      <div class="section-header">
+        <div>
+          <h3>Sobre o evento</h3>
+          <p>
+            Conheça o que a SEPEX oferece à comunidade acadêmica
+          </p>
+        </div>
+      </div>
+
+      <p class="about-intro">
+        O portal reúne informações sobre os cursos participantes, projetos
+        cadastrados, cronograma de apresentações e comunicados destinados aos
+        participantes da feira.
       </p>
-      <a href="contato.html">Acessar</a>
+
+      <ul class="about-grid">
+
+        <li>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+
+          Apresentação de projetos científicos e tecnológicos
+        </li>
+
+        <li>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+
+          Integração entre ensino, pesquisa e extensão
+        </li>
+
+        <li>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+
+          Participação de alunos, professores e pesquisadores
+        </li>
+
+        <li>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+
+          Divulgação de iniciativas acadêmicas do CEFET-RJ
+        </li>
+
+      </ul>
+
     </div>
 
   </section>
 
 </main>
 
-<footer>
-  CEFET-RJ - Centro Federal de Educação Tecnológica Celso Suckow da Fonseca
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+  <div class="footer-inner">
+
+    <span>
+      <strong>CEFET-RJ</strong>
+      · Centro Federal de Educação Tecnológica Celso Suckow da Fonseca
+    </span>
+
+    <span class="footer-badge">
+      SEPEX 2026
+    </span>
+
+  </div>
+
 </footer>
+
+
+<script src="site.js"></script>
 
 </body>
 </html>
+```
